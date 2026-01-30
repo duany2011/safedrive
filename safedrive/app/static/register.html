@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeDrive | Registro de Usuario</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --neon-blue: #00eaff;
+            --neon-orange: #ffa500;
+            --dark-bg: #1a1a2e;
+            --input-bg: rgba(0, 234, 255, 0.05);
+            --border-color: rgba(0, 234, 255, 0.3);
+            --text-color: #e0e0e0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Share Tech Mono', monospace;
+            background: #000;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Imagen de fondo ciudad futurista */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1511855644177-802521f7a26f?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.3) contrast(1.2) blur(2px);
+            z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .register-container {
+            background: rgba(10, 20, 30, 0.85);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 40px rgba(0, 234, 255, 0.4);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-blue);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8em;
+            color: var(--neon-blue);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+            background: rgba(0, 234, 255, 0.1);
+        }
+
+        .btn-reg {
+            width: 100%;
+            background: var(--neon-orange);
+            color: #000;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 1em;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px var(--neon-orange);
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-reg:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px var(--neon-orange);
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .footer-text a {
+            color: var(--neon-blue);
+            text-decoration: none;
+        }
+
+        #clock {
+            position: absolute;
+            top: 20px; right: 20px;
+            color: var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="clock"></div>
+
+    <div class="register-container">
+        <div class="logo">🛡️ SafeDrive</div>
+        <div class="subtitle">CREAR CUENTA VERIFICADA</div>
+
+        <form action="/api/register" method="post">
+            <div class="input-group">
+                <label>Nombre de Usuario</label>
+                <input type="text" name="user" required placeholder="Nambre de Usurario">
+            </div>
+
+            <div class="input-group">
+                <label>Cédula / ID</label>
+                <input type="text" name="card" required placeholder="ID Identidad">
+            </div>
+
+            <div class="input-group">
+                <label>Contraseña</label>
+                <input type="password" name="pw" required placeholder="Contareśa">
+            </div>
+
+            <button type="submit" class="btn-reg">REGISTRARME</button>
+        </form>
+
+        <div class="footer-text">
+            ¿Ya tienes cuenta? <a href="/">Inicia sesión</a>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>

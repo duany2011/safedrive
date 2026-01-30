@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeDrive | Control Center</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --neon-blue: #00eaff;
+            --neon-orange: #ffa500;
+            --dark-bg: #050510;
+            --panel-bg: rgba(0, 234, 255, 0.03);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Share Tech Mono', monospace;
+            background: var(--dark-bg);
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Fondo animado de rejilla futurista */
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 234, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 234, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            perspective: 1000px;
+            transform: rotateX(45deg);
+            z-index: -1;
+            animation: moveGrid 5s infinite linear;
+        }
+
+        @keyframes moveGrid {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 50px; }
+        }
+
+        /* Header / HUD Top */
+        .hud-header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--neon-blue);
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 20px rgba(0, 234, 255, 0.2);
+        }
+
+        .logo-box { font-family: 'Orbitron'; color: var(--neon-blue); font-size: 1.8em; text-shadow: 0 0 10px var(--neon-blue); }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            gap: 30px;
+            padding: 15px 50px;
+            background: rgba(0, 234, 255, 0.05);
+            font-size: 0.8em;
+            color: var(--neon-blue);
+        }
+
+        /* Main Content */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-card {
+            background: rgba(10, 20, 35, 0.8);
+            border: 1px solid var(--neon-blue);
+            padding: 30px;
+            text-align: center;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(15% 0, 100% 0, 100% 85%, 85% 100%, 0 100%, 0 15%);
+        }
+
+        .nav-card:hover {
+            background: rgba(0, 234, 255, 0.1);
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(0, 234, 255, 0.4);
+        }
+
+        .nav-card i {
+            font-size: 2.5em;
+            display: block;
+            margin-bottom: 15px;
+            color: var(--neon-orange);
+        }
+
+        .nav-card h3 {
+            font-family: 'Orbitron';
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        .nav-card p {
+            font-size: 0.8em;
+            color: #aaa;
+        }
+
+        /* Scanline Effect */
+        .scanline {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: rgba(0, 234, 255, 0.1);
+            z-index: 1000;
+            pointer-events: none;
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan { 0% { top: -10px; } 100% { top: 100%; } }
+
+        .btn-logout {
+            border: 1px solid var(--neon-orange);
+            color: var(--neon-orange);
+            background: transparent;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-family: 'Share Tech Mono';
+        }
+        
+        .btn-logout:hover {
+            background: var(--neon-orange);
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="scanline"></div>
+
+    <header class="hud-header">
+        <div class="logo-box">🛡️ SAFEDRIVE OS</div>
+        <div id="clock">00:00:00</div>
+        <button class="btn-logout" onclick="window.location='/'">TERMINAR SESIÓN</button>
+    </header>
+
+    <div class="stats-bar">
+        <span>● ESTADO: SISTEMA ÓPTIMO</span>
+        <span>● RED: ENCRIPTADA AES-256</span>
+        <span>● USUARIOS ACTIVOS: 1,402</span>
+        <span id="random-data">● BUFFER: 0%</span>
+    </div>
+
+    <main class="main-grid">
+        <a href="/gui/vehicles" class="nav-card">
+            <i>🏎️</i>
+            <h3>VEHÍCULOS</h3>
+            <p>Acceder a la base de datos de unidades verificadas.</p>
+        </a>
+
+        <a href="/gui/parts" class="nav-card">
+            <i>⚙️</i>
+            <h3>PIEZAS</h3>
+            <p>Catálogo de componentes y hardware automotriz.</p>
+        </a>
+
+        <a href="/gui/services" class="nav-card">
+            <i>🛠️</i>
+            <h3>SERVICIOS</h3>
+            <p>Red de talleres y soporte técnico avanzado.</p>
+        </a>
+
+        <a href="/gui/security" class="nav-card">
+            <i>🛡️</i>
+            <h3>SEGURIDAD</h3>
+            <p>Protocolos de protección y validación de ID.</p>
+        </a>
+    </main>
+
+    <script>
+        // Reloj en tiempo real
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleTimeString();
+            
+            // Simular datos cambiando
+            const buffer = Math.floor(Math.random() * 100);
+            document.getElementById('random-data').innerText = `● BUFFER: ${buffer}%`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>

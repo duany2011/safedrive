@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeDrive | Acceso Seguro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --neon-blue: #00eaff;
+            --neon-orange: #ffa500;
+            --dark-bg: #1a1a2e;
+            --input-bg: rgba(0, 234, 255, 0.05);
+            --border-color: rgba(0, 234, 255, 0.3);
+            --text-color: #e0e0e0;
+            --footer-text: #888;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Share Tech Mono', monospace;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #0f0f1a 100%);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; /* Evita barras de desplazamiento si el fondo es más grande */
+            position: relative;
+        }
+
+        /* Fondo de lluvia y ciudad como en la imagen */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1511855644177-802521f7a26f?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Imagen de ciudad lluviosa */
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) contrast(1.2); /* Oscurecer y contrastar para el ambiente */
+            z-index: -2;
+            animation: rainEffect 1s infinite linear; /* Efecto de lluvia ligero */
+        }
+        
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6); /* Capa oscura para que el formulario resalte */
+            z-index: -1;
+        }
+
+        /* Animación de lluvia (simulado con fondo) */
+        @keyframes rainEffect {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; } /* Mueve el fondo para simular movimiento */
+        }
+
+
+        .login-container {
+            position: relative;
+            background: rgba(10, 20, 30, 0.8); /* Fondo semi-transparente para la tarjeta */
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 234, 255, 0.5); /* Sombra de neón */
+            border: 2px solid var(--neon-blue);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.95); /* Simula profundidad */
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Efecto de borde animado */
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            background: linear-gradient(45deg, var(--neon-blue), transparent, var(--neon-blue));
+            z-index: -1;
+            border-radius: 20px;
+            filter: blur(8px);
+            animation: borderPulse 3s infinite alternate;
+        }
+
+        @keyframes borderPulse {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; transform: scale(1.02); }
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-blue), 0 0 25px var(--neon-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            font-size: 0.8em;
+            vertical-align: middle;
+        }
+
+        .tagline {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9em;
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px rgba(0, 234, 255, 0.5);
+        }
+
+        input {
+            width: calc(100% - 24px); /* Ajuste para padding */
+            padding: 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1em;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 5px rgba(0, 234, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: var(--neon-blue);
+            outline: none;
+            box-shadow: 0 0 15px var(--neon-blue), inset 0 0 8px var(--neon-blue);
+            background: rgba(0, 234, 255, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            background: var(--neon-orange);
+            color: var(--dark-bg);
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 0 15px var(--neon-orange);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-login:hover {
+            background: #ff7f00;
+            box-shadow: 0 0 25px var(--neon-orange), 0 0 40px var(--neon-orange);
+            transform: translateY(-3px);
+        }
+
+        .footer-link {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: var(--footer-text);
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link a {
+            color: var(--neon-blue);
+            font-weight: bold;
+            text-decoration: none;
+            text-shadow: 0 0 5px rgba(0, 234, 255, 0.3);
+        }
+
+        .footer-link a:hover {
+            color: #fff;
+            text-decoration: underline;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        /* Efecto de puntos de luz en la tarjeta */
+        .login-container::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(0, 234, 255, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 90% 90%, rgba(0, 234, 255, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, rgba(0, 234, 255, 0.05) 1px, transparent 1px);
+            background-size: 10px 10px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Animación de escaneo para los inputs (opcional, pero cool) */
+        input::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 234, 255, 0.3), transparent);
+            animation: scanLine 3s infinite linear;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes scanLine {
+            0% { width: 0; transform: translateX(0); }
+            50% { width: 100%; transform: translateX(0); }
+            100% { width: 0; transform: translateX(100%); }
+        }
+
+        /* Animación para el reloj */
+        #current-time {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1em;
+            text-shadow: 0 0 8px var(--neon-blue);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div id="current-time"></div>
+
+    <div class="login-container">
+        <div class="logo">
+            <span>🛡️</span> SafeDrive
+        </div>
+        <div class="tagline">ACCESO AL SISTEMA VERIFICADO</div>
+
+        <form action="/api/login" method="post" id="loginForm" enctype="application/x-www-form-urlencoded">
+            <div class="input-group">
+                <label for="username-input">Nombre de Usuario</label>
+                <input type="text" id="username-input" name="user" placeholder="Ingresa tu ID de usuario" required autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label for="password-input">Contraseña</label>
+                <input type="password" id="password-input" name="pw" placeholder="Ingresa tu contraseña" required autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn-login">ENTRAR</button>
+        </form>
+
+        <div class="footer-link">
+            ¿No tienes cuenta? <a href="/register">Crea tu cuenta aquí</a>
+        </div>
+    </div>
+
+    <script>
+        // Script para mostrar la hora actual (como en tu imagen)
+        function updateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            document.getElementById('current-time').innerText = now.toLocaleString('en-US', options) + ' AST'; // AST es para la zona horaria del Caribe/Atlántico
+        }
+        setInterval(updateTime, 1000);
+        updateTime(); // Cargar la hora inmediatamente
+
+        // Reiniciar el formulario al cargar para evitar caché
+        window.onload = function() {
+            document.getElementById('loginForm').reset();
+        };
+    </script>
+
+</body>
+</html>

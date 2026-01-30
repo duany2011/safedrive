@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:,">
+    <title>SafeDrive | Hardware Shop</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --neon-blue: #00eaff;
+            --neon-orange: #ffa500;
+            --dark-bg: #050510;
+            --card-bg: rgba(15, 32, 55, 0.9);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Share Tech Mono', monospace;
+            background: var(--dark-bg);
+            color: #fff;
+            background-image: radial-gradient(circle at top, #101035 0%, #050510 100%);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .nav { background: rgba(0,0,0,0.9); height: 60px; display: flex; justify-content: center; border-bottom: 2px solid var(--neon-blue); position: sticky; top: 0; z-index: 100; box-shadow: 0 0 15px var(--neon-blue); }
+        .nav-a { padding: 0 20px; display: flex; align-items: center; text-decoration: none; color: #888; font-family: 'Orbitron'; font-size: 0.8em; transition: 0.3s; }
+        .nav-a:hover, .nav-a.active { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+
+        .container { max-width: 1400px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 320px 1fr; gap: 40px; }
+
+        /* Panel Lateral */
+        .form-box { background: var(--card-bg); padding: 25px; border: 1px solid var(--neon-blue); border-radius: 15px; height: fit-content; position: sticky; top: 80px; box-shadow: 0 0 20px rgba(0, 234, 255, 0.2); }
+        h3 { font-family: 'Orbitron'; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 20px; text-align: center; }
+        
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; background: rgba(0,0,0,0.6); border: 1px solid #1a3a5a; color: var(--neon-blue); font-family: 'Share Tech Mono'; box-sizing: border-box; border-radius: 5px; }
+        .btn-pub { width: 100%; background: var(--neon-orange); color: #000; border: none; padding: 15px; cursor: pointer; font-family: 'Orbitron'; font-weight: bold; transition: 0.3s; border-radius: 5px; text-transform: uppercase; }
+        .btn-pub:hover { transform: scale(1.02); box-shadow: 0 0 20px var(--neon-orange); }
+
+        /* Grid de Piezas */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .card { background: var(--card-bg); border: 1px solid #1a3a5a; border-radius: 12px; overflow: hidden; transition: 0.4s; display: flex; flex-direction: column; cursor: pointer; }
+        .card:hover { border-color: var(--neon-blue); transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0, 234, 255, 0.3); }
+        
+        .card-img { height: 180px; width: 100%; overflow: hidden; background: #000; position: relative; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: 0.5s; }
+        .card:hover .card-img img { opacity: 1; transform: scale(1.1); }
+
+        /* Etiqueta de Stock */
+        .stock-tag { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.8); color: var(--neon-blue); padding: 2px 8px; font-size: 0.7em; border: 1px solid var(--neon-blue); border-radius: 4px; z-index: 10; }
+
+        .card-body { padding: 20px; flex-grow: 1; border-top: 1px solid rgba(0, 234, 255, 0.1); }
+        .part-name { font-family: 'Orbitron'; color: #fff; font-size: 1em; margin-bottom: 10px; }
+        .price { color: var(--neon-orange); font-size: 1.3em; font-weight: bold; margin-bottom: 10px; font-family: 'Orbitron'; }
+        .specs { font-size: 0.8em; color: #aaa; line-height: 1.4; margin-bottom: 15px; }
+
+        /* Chat HUD */
+        .chat-win { position: fixed; bottom: 0; right: 30px; width: 340px; background: rgba(5, 5, 20, 0.98); border: 2px solid var(--neon-blue); border-radius: 15px 15px 0 0; display: none; flex-direction: column; z-index: 1000; box-shadow: 0 0 30px rgba(0, 234, 255, 0.5); backdrop-filter: blur(10px); }
+        .chat-head { background: var(--neon-blue); color: #000; padding: 15px; font-family: 'Orbitron'; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .chat-msgs { height: 280px; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .m-bot { background: rgba(0, 234, 255, 0.1); border-left: 3px solid var(--neon-blue); padding: 10px; align-self: flex-start; font-size: 0.85em; max-width: 80%; }
+        .m-user { background: var(--neon-orange); color: #000; padding: 10px; align-self: flex-end; border-radius: 10px 10px 0 10px; font-size: 0.85em; font-weight: bold; }
+        .chat-foot { padding: 15px; border-top: 1px solid #333; }
+        #chatInput { width: 100%; border-radius: 20px; padding: 10px; background: rgba(0,0,0,0.5); border: 1px solid var(--neon-blue); color: white; outline: none; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <a href="/home" class="nav-a">INICIO</a>
+        <a href="/gui/vehicles" class="nav-a">VEHÍCULOS</a>
+        <a href="/gui/parts" class="nav-a active">PIEZAS</a>
+        <a href="/gui/services" class="nav-a">SERVICIOS</a>
+        <a href="/gui/security" class="nav-a">SEGURIDAD</a>
+    </nav>
+
+    <div class="container">
+        <aside class="form-box">
+            <h3>Vender Componente</h3>
+            <form id="partForm">
+                <input type="text" id="p_title" placeholder="Nombre de la Pieza" required>
+                <input type="number" id="p_price" placeholder="Precio (USD)" required>
+                <textarea id="p_specs" placeholder="Detalles técnicos..."></textarea>
+                <button type="submit" class="btn-pub">PUBLICAR EN BAZAR</button>
+            </form>
+        </aside>
+
+        <main class="grid" id="partsGrid">
+            <div class="card" onclick="openPartChat('Motor V8 Twin-Turbo', 'Titan Motors')">
+                <div class="card-img">
+                    <div class="stock-tag">EN STOCK</div>
+                    <img src="📎 https://cdn.renderhub.com/impulse99/v8-twin-turbo-engine/v8-twin-turbo-engine-01.jpg">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Motor V8 Twin-Turbo</div>
+                    <div class="price">$12,400.00</div>
+                    <div class="specs">4.0L, 600hp. Calibración SafeDrive OS.</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPartChat('Rines Aero-Magnesio', 'Wheel Lab')">
+                <div class="card-img">
+                    <div class="stock-tag">2 UNIDADES</div>
+                    <img src="https://images.unsplash.com/photo-1594951139414-07086055d045?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Rines Aero-Magnesio</div>
+                    <div class="price">$2,100.00</div>
+                    <div class="specs">Diseño ultra ligero. Reducción de masa.</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPartChat('Frenos Cerámicos', 'Brembo Specialist')">
+                <div class="card-img">
+                    <div class="stock-tag">EN STOCK</div>
+                    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Kit Frenos Cerámicos</div>
+                    <div class="price">$4,500.00</div>
+                    <div class="specs">Discos de 380mm con pinzas de 6 pistones.</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPartChat('Turbo G-Series', 'Boost Master')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1616788494670-76678201a05c?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Turbocompresor G-Series</div>
+                    <div class="price">$1,850.00</div>
+                    <div class="specs">Rodamientos cerámicos para respuesta instantánea.</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPartChat('Unidad ECU AI', 'Cyber Core')">
+                <div class="card-img">
+                    <div class="stock-tag">DIGITAL</div>
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Unidad de Control (ECU) AI</div>
+                    <div class="price">$950.00</div>
+                    <div class="specs">Mapeo dinámico y telemetría en tiempo real.</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPartChat('Volante Carbon F1', 'Racing Gear')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Volante F1-Style Carbon</div>
+                    <div class="price">$1,200.00</div>
+                    <div class="specs">Display LED integrado y controles configurables.</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPartChat('Intercooler Pro', 'Cooler Master')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1486006920555-c77dcf18193c?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Intercooler High-Flow</div>
+                    <div class="price">$750.00</div>
+                    <div class="specs">Máxima refrigeración para motores turbo.</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPartChat('Suspensión Aire', 'Air Lift')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1512461351229-693392b9b6d5?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Suspensión Neumática</div>
+                    <div class="price">$2,800.00</div>
+                    <div class="specs">Ajuste de altura automático inteligente.</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPartChat('Escape Titanio', 'Akra-Shop')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1532581291347-9c39cf10a73c?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Escape Titanio Pro</div>
+                    <div class="price">$4,100.00</div>
+                    <div class="specs">Peso ligero y sonido valvular ajustable.</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPartChat('Diferencial LSD', 'Drift King')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Diferencial Autoblocante</div>
+                    <div class="price">$1,450.00</div>
+                    <div class="specs">Transferencia de potencia óptima en curvas.</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPartChat('Inyectores 1000cc', 'Fuel Pro')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1534093604922-4bd3b45151a0?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Inyectores High-Flow</div>
+                    <div class="price">$600.00</div>
+                    <div class="specs">Pack de 6 inyectores para alto rendimiento.</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openPartChat('Faros Láser', 'Light Tech')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1547038577-da80abbc4f19?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">Faros Láser Proyectores</div>
+                    <div class="price">$3,400.00</div>
+                    <div class="specs">Alcance de 600m con antideslumbramiento.</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="chatBox" class="chat-win">
+        <div class="chat-head">
+            <span id="chatTitle">COMPRA: PIEZA</span>
+            <button onclick="closeChat()" style="background:none; border:none; color:#000; cursor:pointer; font-weight:bold;">✕</button>
+        </div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="chat-foot">
+            <input type="text" id="chatInput" placeholder="Preguntar al vendedor..." onkeypress="if(event.key=='Enter') sendMsg()">
+        </div>
+    </div>
+
+    <script>
+        function openPartChat(part, seller) {
+            document.getElementById('chatBox').style.display = 'flex';
+            document.getElementById('chatTitle').innerText = "COMPRA: " + part;
+            document.getElementById('chatMsgs').innerHTML = `
+                <div class="m-bot">Canal seguro abierto con <b>${seller}</b>.</div>
+                <div class="m-bot">Hola, estoy interesado en venderte la pieza: ${part}. ¿Necesitas envío o vienes a recogerla?</div>
+            `;
+        }
+
+        function closeChat() { document.getElementById('chatBox').style.display = 'none'; }
+
+        function sendMsg() {
+            let input = document.getElementById('chatInput');
+            let msgs = document.getElementById('chatMsgs');
+            if(input.value.trim()){
+                msgs.innerHTML += `<div class="m-user">${input.value}</div>`;
+                input.value = "";
+                msgs.scrollTop = msgs.scrollHeight;
+                setTimeout(() => {
+                    msgs.innerHTML += `<div class="m-bot">Vendedor: Entendido. Estamos verificando el stock actual...</div>`;
+                    msgs.scrollTop = msgs.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        // AGREGAR PIEZA DINAMICAMENTE
+        document.getElementById('partForm').onsubmit = (e) => {
+            e.preventDefault();
+            const title = document.getElementById('p_title').value;
+            const price = document.getElementById('p_price').value;
+            const grid = document.getElementById('partsGrid');
+            
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.onclick = () => openPartChat(title, 'Usuario Red');
+            card.innerHTML = `
+                <div class="card-img">
+                    <div class="stock-tag">NUEVO</div>
+                    <img src="https://images.unsplash.com/photo-1486006920555-c77dcf18193c?w=500">
+                </div>
+                <div class="card-body">
+                    <div class="part-name">${title}</div>
+                    <div class="price">$${parseFloat(price).toLocaleString()}</div>
+                    <div class="specs">Pieza cargada por el usuario recientemente.</div>
+                </div>
+            `;
+            grid.prepend(card);
+            alert("¡Pieza publicada en el bazar!");
+            e.target.reset();
+        };
+    </script>
+</body>
+</html>

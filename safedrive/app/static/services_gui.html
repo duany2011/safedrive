@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:,">
+    <title>SafeDrive | Servicios Pro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --neon-blue: #00eaff;
+            --neon-orange: #ffa500;
+            --dark-bg: #050510;
+            --card-bg: rgba(15, 32, 55, 0.9);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Share Tech Mono', monospace;
+            background: var(--dark-bg);
+            color: #fff;
+            background-image: radial-gradient(circle at top, #101035 0%, #050510 100%);
+            min-height: 100vh;
+        }
+
+        .nav { background: rgba(0,0,0,0.9); height: 60px; display: flex; justify-content: center; border-bottom: 2px solid var(--neon-blue); position: sticky; top: 0; z-index: 100; box-shadow: 0 0 15px var(--neon-blue); }
+        .nav-a { padding: 0 20px; display: flex; align-items: center; text-decoration: none; color: #888; font-family: 'Orbitron'; font-size: 0.8em; transition: 0.3s; }
+        .nav-a:hover, .nav-a.active { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+
+        .container { max-width: 1400px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 320px 1fr; gap: 40px; }
+
+        /* Panel Lateral */
+        .form-box { background: var(--card-bg); padding: 25px; border: 1px solid var(--neon-blue); border-radius: 15px; height: fit-content; position: sticky; top: 80px; box-shadow: 0 0 20px rgba(0, 234, 255, 0.2); }
+        h3 { font-family: 'Orbitron'; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 20px; text-align: center; }
+        
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; background: rgba(0,0,0,0.6); border: 1px solid #1a3a5a; color: var(--neon-blue); font-family: 'Share Tech Mono'; box-sizing: border-box; border-radius: 5px; }
+        input[type="file"] { border: 1px dashed var(--neon-blue); padding: 8px; cursor: pointer; font-size: 0.8em; }
+
+        .btn-pub { width: 100%; background: var(--neon-orange); color: #000; border: none; padding: 15px; cursor: pointer; font-family: 'Orbitron'; font-weight: bold; transition: 0.3s; border-radius: 5px; text-transform: uppercase; margin-top: 10px; }
+        .btn-pub:hover { transform: scale(1.02); box-shadow: 0 0 20px var(--neon-orange); }
+
+        /* Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .card { background: var(--card-bg); border: 1px solid #1a3a5a; border-radius: 12px; overflow: hidden; transition: 0.4s; cursor: pointer; }
+        .card:hover { border-color: var(--neon-blue); transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0, 234, 255, 0.3); }
+        
+        .card-img { height: 180px; width: 100%; overflow: hidden; background: #000; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: 0.5s; }
+        
+        .card-body { padding: 20px; border-top: 1px solid rgba(0, 234, 255, 0.1); }
+        .service-name { font-family: 'Orbitron'; color: #fff; font-size: 1.1em; margin-bottom: 10px; }
+        .price { color: var(--neon-orange); font-size: 1.4em; font-weight: bold; font-family: 'Orbitron'; }
+        .tag { display: inline-block; background: rgba(0, 234, 255, 0.1); color: var(--neon-blue); padding: 3px 8px; font-size: 0.7em; border: 1px solid var(--neon-blue); border-radius: 4px; margin-bottom: 10px; }
+
+        /* Chat HUD */
+        .chat-win { position: fixed; bottom: 0; right: 30px; width: 340px; background: rgba(5, 5, 20, 0.98); border: 2px solid var(--neon-blue); border-radius: 15px 15px 0 0; display: none; flex-direction: column; z-index: 1000; box-shadow: 0 0 30px rgba(0, 234, 255, 0.5); backdrop-filter: blur(10px); }
+        .chat-head { background: var(--neon-blue); color: #000; padding: 15px; font-family: 'Orbitron'; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .chat-msgs { height: 280px; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .m-bot { background: rgba(0, 234, 255, 0.1); border-left: 3px solid var(--neon-blue); padding: 10px; align-self: flex-start; font-size: 0.85em; max-width: 80%; }
+        .m-user { background: var(--neon-orange); color: #000; padding: 10px; align-self: flex-end; border-radius: 10px 10px 0 10px; font-size: 0.85em; font-weight: bold; }
+        .chat-foot { padding: 15px; border-top: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <a href="/home" class="nav-a">INICIO</a>
+        <a href="/gui/vehicles" class="nav-a">VEHÍCULOS</a>
+        <a href="/gui/parts" class="nav-a">PIEZAS</a>
+        <a href="/gui/services" class="nav-a active">SERVICIOS</a>
+        <a href="/gui/security" class="nav-a">SEGURIDAD</a>
+    </nav>
+
+    <div class="container">
+        <aside class="form-box">
+            <h3>Ofrecer Servicio</h3>
+            <form id="serviceForm">
+                <input type="text" id="s_provider" placeholder="Nombre del Taller" required>
+                <input type="text" id="s_title" placeholder="Título del Servicio" required>
+                <input type="number" id="s_price" placeholder="Tarifa Base (USD)" required>
+                <label style="font-size: 0.7em; color: var(--neon-blue); display: block; margin-top: 10px;">FOTO DEL TRABAJO:</label>
+                <input type="file" id="s_image" accept="image/*" required>
+                <button type="submit" class="btn-pub">PUBLICAR SERVICIO</button>
+            </form>
+        </aside>
+
+        <main class="grid" id="servicesGrid">
+            <div class="card" onclick="openServiceChat('Mantenimiento Integral', 'Taller Central')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/4489749/pexels-photo-4489749.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">PREVENTIVO</span><div class="service-name">Mantenimiento Integral</div><div class="price">$150</div></div>
+            </div>
+            <div class="card" onclick="openServiceChat('Reprogramación ECU', 'Cyber Chip')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/38271/ipad-repair-apple-repair-electronics-repair-38271.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">PERFORMANCE</span><div class="service-name">Stage 1 & 2 Remap</div><div class="price">$450</div></div>
+            </div>
+            <div class="card" onclick="openServiceChat('Detallado Ceramic', 'Gloss Pro')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/5233254/pexels-photo-5233254.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">ESTÉTICA</span><div class="service-name">Recubrimiento Cerámico</div><div class="price">$300</div></div>
+            </div>
+            <div class="card" onclick="openServiceChat('Ajuste de Suspensión', 'Drift Lab')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/4489737/pexels-photo-4489737.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">CHASIS</span><div class="service-name">Alineación de Coilovers</div><div class="price">$120</div></div>
+            </div>
+            <div class="card" onclick="openServiceChat('Blindaje Nivel 3', 'Armor Tech')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/909907/pexels-photo-909907.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">SEGURIDAD</span><div class="service-name">Blindaje Certificado</div><div class="price">$15,000</div></div>
+            </div>
+            <div class="card" onclick="openServiceChat('Instalación Audio Hi-Fi', 'Sound Wave')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/63703/pexels-photo-63703.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">MULTIMEDIA</span><div class="service-name">Sistemas de Sonido</div><div class="price">$800</div></div>
+            </div>
+            <div class="card" onclick="openServiceChat('Diagnóstico Computarizado', 'OBD Expert')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/2244746/pexels-photo-2244746.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">TECH</span><div class="service-name">Escaneo de Errores</div><div class="price">$50</div></div>
+            </div>
+            <div class="card" onclick="openServiceChat('Pintura Personalizada', 'Custom Paint')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/162553/car-paint-shop-painting-auto-paint-162553.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">ESTÉTICA</span><div class="service-name">Wrap & Paint Jobs</div><div class="price">$1,200</div></div>
+            </div>
+            <div class="card" onclick="openServiceChat('Reparación de Transmisión', 'Gear Box')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/190574/pexels-photo-190574.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">MECÁNICA</span><div class="service-name">Cajas Automáticas</div><div class="price">$950</div></div>
+            </div>
+            <div class="card" onclick="openServiceChat('Conversión Eléctrica', 'Volt Motors')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">ECO-TECH</span><div class="service-name">EV Conversion Kit</div><div class="price">$8,500</div></div>
+            </div>
+            <div class="card" onclick="openServiceChat('Limpieza de Inyectores', 'Fuel Care')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/364444/pexels-photo-364444.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">MANTENIMIENTO</span><div class="service-name">Lavado por Ultrasonido</div><div class="price">$80</div></div>
+            </div>
+            <div class="card" onclick="openServiceChat('Alquiler de Circuito', 'Race Track')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/398005/pexels-photo-398005.jpeg?auto=compress&cs=tinysrgb&w=600"></div>
+                <div class="card-body"><span class="tag">EXPERIENCIA</span><div class="service-name">Track Day Pass</div><div class="price">$250</div></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="chatBox" class="chat-win">
+        <div class="chat-head"><span id="chatTitle">CITA</span><button onclick="closeChat()">✕</button></div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="chat-foot"><input type="text" id="chatInput" placeholder="Mensaje..." onkeypress="if(event.key=='Enter') sendMsg()" style="width:100%; border-radius:20px; padding:10px; background:rgba(0,0,0,0.5); border:1px solid var(--neon-blue); color:white; outline:none;"></div>
+    </div>
+
+    <script>
+        document.getElementById('serviceForm').onsubmit = function(e) {
+            e.preventDefault();
+            const provider = document.getElementById('s_provider').value;
+            const title = document.getElementById('s_title').value;
+            const price = document.getElementById('s_price').value;
+            const imageInput = document.getElementById('s_image');
+            if (imageInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const newCard = document.createElement('div');
+                    newCard.className = 'card';
+                    newCard.onclick = () => openServiceChat(title, provider);
+                    newCard.innerHTML = `<div class="card-img"><img src="${event.target.result}"></div><div class="card-body"><span class="tag">${provider.toUpperCase()}</span><div class="service-name">${title}</div><div class="price">$${price}</div></div>`;
+                    document.getElementById('servicesGrid').prepend(newCard);
+                    document.getElementById('serviceForm').reset();
+                };
+                reader.readAsDataURL(imageInput.files[0]);
+            }
+        };
+
+        function openServiceChat(s, p) {
+            document.getElementById('chatBox').style.display = 'flex';
+            document.getElementById('chatTitle').innerText = s;
+            document.getElementById('chatMsgs').innerHTML = `<div class="m-bot">Taller ${p}: ¿Desea confirmar cita para ${s}?</div>`;
+        }
+        function closeChat() { document.getElementById('chatBox').style.display = 'none'; }
+        function sendMsg() {
+            let i = document.getElementById('chatInput');
+            let m = document.getElementById('chatMsgs');
+            if(i.value.trim()){
+                m.innerHTML += `<div class="m-user">${i.value}</div>`;
+                i.value = "";
+                m.scrollTop = m.scrollHeight;
+                setTimeout(() => { m.innerHTML += `<div class="m-bot">Agente: Confirmando espacio...</div>`; m.scrollTop = m.scrollHeight; }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>

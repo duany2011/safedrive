@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:,">
+    <title>SafeDrive | Concesionaria Global</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --neon-blue: #00eaff;
+            --neon-orange: #ffa500;
+            --dark-bg: #050510;
+            --card-bg: rgba(15, 32, 55, 0.9);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Share Tech Mono', monospace;
+            background: var(--dark-bg);
+            color: #e0e0e0;
+            background-image: radial-gradient(circle at top, #101035 0%, #050510 100%);
+            min-height: 100vh;
+        }
+
+        .nav { background: rgba(0,0,0,0.9); height: 60px; display: flex; justify-content: center; border-bottom: 2px solid var(--neon-blue); position: sticky; top: 0; z-index: 100; box-shadow: 0 0 15px var(--neon-blue); }
+        .nav-a { padding: 0 20px; display: flex; align-items: center; text-decoration: none; color: #888; font-family: 'Orbitron'; font-size: 0.8em; transition: 0.3s; }
+        .nav-a:hover, .nav-a.active { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+
+        .container { max-width: 1400px; margin: 30px auto; padding: 20px; display: grid; grid-template-columns: 320px 1fr; gap: 40px; }
+        
+        .form-box { background: var(--card-bg); padding: 25px; border-radius: 15px; border: 1px solid var(--neon-blue); box-shadow: 0 0 20px rgba(0, 234, 255, 0.2); height: fit-content; position: sticky; top: 80px; }
+        h3 { font-family: 'Orbitron'; color: var(--neon-blue); text-transform: uppercase; margin-bottom: 20px; text-align: center; }
+        
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; background: rgba(0,0,0,0.6); border: 1px solid #1a3a5a; color: var(--neon-blue); border-radius: 5px; box-sizing: border-box; font-family: 'Share Tech Mono'; }
+        
+        /* Estilo para el input de archivo */
+        input[type="file"] { border: 1px dashed var(--neon-blue); cursor: pointer; font-size: 0.8em; }
+
+        .btn-pub { width: 100%; background: var(--neon-orange); color: #000; border: none; padding: 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-family: 'Orbitron'; text-transform: uppercase; transition: 0.3s; margin-top: 10px; }
+        .btn-pub:hover { transform: scale(1.03); box-shadow: 0 0 15px var(--neon-orange); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .card { background: var(--card-bg); border-radius: 12px; overflow: hidden; border: 1px solid #1a3a5a; cursor: pointer; transition: 0.4s; position: relative; }
+        .card:hover { border-color: var(--neon-blue); transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0, 234, 255, 0.3); }
+        
+        .card-img { width: 100%; height: 180px; overflow: hidden; background: #000; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8); transition: 0.5s; }
+        .card:hover .card-img img { filter: brightness(1.1); transform: scale(1.05); }
+        
+        .card-body { padding: 20px; border-top: 1px solid rgba(0, 234, 255, 0.1); }
+        .price { color: var(--neon-orange); font-weight: bold; font-size: 1.4em; font-family: 'Orbitron'; }
+        .car-name { font-family: 'Orbitron'; font-size: 1.1em; color: #fff; margin: 10px 0; }
+        .tag { display: inline-block; background: rgba(0, 234, 255, 0.1); color: var(--neon-blue); padding: 3px 8px; font-size: 0.7em; border: 1px solid var(--neon-blue); border-radius: 4px; margin-bottom: 10px; }
+
+        .chat-win { position: fixed; bottom: 0; right: 30px; width: 340px; background: rgba(5, 5, 20, 0.98); border: 2px solid var(--neon-blue); border-radius: 15px 15px 0 0; display: none; flex-direction: column; z-index: 1000; box-shadow: 0 0 30px rgba(0, 234, 255, 0.5); backdrop-filter: blur(10px); }
+        .chat-head { background: var(--neon-blue); color: #000; padding: 15px; font-family: 'Orbitron'; font-weight: bold; display: flex; justify-content: space-between; }
+        .chat-msgs { height: 280px; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .m-bot { background: rgba(0, 234, 255, 0.1); border-left: 3px solid var(--neon-blue); padding: 10px; align-self: flex-start; font-size: 0.85em; max-width: 80%; }
+        .m-user { background: var(--neon-orange); color: #000; padding: 10px; align-self: flex-end; border-radius: 10px 10px 0 10px; font-size: 0.85em; font-weight: bold; }
+        .chat-foot { padding: 15px; border-top: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <a href="/home" class="nav-a">INICIO</a>
+        <a href="/gui/vehicles" class="nav-a active">VEHÍCULOS</a>
+        <a href="/gui/parts" class="nav-a">PIEZAS</a>
+        <a href="/gui/services" class="nav-a">SERVICIOS</a>
+        <a href="/gui/security" class="nav-a">SEGURIDAD</a>
+    </nav>
+
+    <div class="container">
+        <aside class="form-box">
+            <h3>Vender Vehículo</h3>
+            <form id="publishForm">
+                <input type="text" id="v_seller" placeholder="Propietario" required>
+                <input type="text" id="v_title" placeholder="Marca y Modelo" required>
+                <input type="number" id="v_price" placeholder="Precio USD" required>
+                
+                <label style="font-size: 0.7em; color: var(--neon-blue); display: block; margin-top: 10px;">IMAGEN DEL VEHÍCULO:</label>
+                <input type="file" id="v_image" accept="image/*" required>
+                
+                <button type="submit" class="btn-pub">CARGAR A LA RED</button>
+            </form>
+        </aside>
+
+        <main class="grid" id="vehiclesGrid">
+            <div class="card" onclick="openChat('BMW M4 Cyber')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/707046/pexels-photo-707046.jpeg?auto=compress&cs=tinysrgb&w=600" alt="BMW M4"></div>
+                <div class="card-body">
+                    <span class="tag">CUSTOM</span>
+                    <div class="price">$98,500</div>
+                    <div class="car-name">BMW M4 Cyber-Spec</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openChat('Lamborghini Huracan')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/2127039/pexels-photo-2127039.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Lambo"></div>
+                <div class="card-body">
+                    <span class="tag">SUPERCAR</span>
+                    <div class="price">$250,000</div>
+                    <div class="car-name">Lamborghini Huracán</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openChat('Tesla Plaid')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/11139552/pexels-photo-11139552.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Tesla"></div>
+                <div class="card-body">
+                    <span class="tag">EV</span>
+                    <div class="price">$105,000</div>
+                    <div class="car-name">Tesla Model S Plaid</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openChat('Mercedes G63')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/712614/pexels-photo-712614.jpeg?auto=compress&cs=tinysrgb&w=600" alt="G63"></div>
+                <div class="card-body">
+                    <span class="tag">SECURITY</span>
+                    <div class="price">$185,000</div>
+                    <div class="car-name">Mercedes-AMG G63</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openChat('Toyota Supra')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/19108074/pexels-photo-19108074.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Supra"></div>
+                <div class="card-body">
+                    <span class="tag">JDM</span>
+                    <div class="price">$62,000</div>
+                    <div class="car-name">Toyota Supra GR</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openChat('Porsche 911')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=600" alt="911"></div>
+                <div class="card-body">
+                    <span class="tag">LEGEND</span>
+                    <div class="price">$210,000</div>
+                    <div class="car-name">Porsche 911 Turbo S</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openChat('Nissan GTR')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/3311574/pexels-photo-3311574.jpeg?auto=compress&cs=tinysrgb&w=600" alt="GTR"></div>
+                <div class="card-body">
+                    <span class="tag">GODZILLA</span>
+                    <div class="price">$125,000</div>
+                    <div class="car-name">Nissan GT-R Nismo</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openChat('Audi R8')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/16960512/pexels-photo-16960512.jpeg?auto=compress&cs=tinysrgb&w=600" alt="R8"></div>
+                <div class="card-body">
+                    <span class="tag">VERIFIED</span>
+                    <div class="price">$160,000</div>
+                    <div class="car-name">Audi R8 V10</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openChat('Ford Raptor')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/9146811/pexels-photo-9146811.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Raptor"></div>
+                <div class="card-body">
+                    <span class="tag">OFF-ROAD</span>
+                    <div class="price">$75,000</div>
+                    <div class="car-name">Ford F-150 Raptor</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openChat('Ferrari 458')">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=600&q=80" alt="Ferrari"></div>
+                <div class="card-body">
+                    <span class="tag">EXOTIC</span>
+                    <div class="price">$280,000</div>
+                    <div class="car-name">Ferrari 458 Italia</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openChat('McLaren 720S')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/16198434/pexels-photo-16198434.jpeg?auto=compress&cs=tinysrgb&w=600&q=80" alt="McLaren"></div>
+                <div class="card-body">
+                    <span class="tag">TRACK</span>
+                    <div class="price">$295,000</div>
+                    <div class="car-name">McLaren 720S</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openChat('Dodge Hellcat')">
+                <div class="card-img"><img src="https://images.pexels.com/photos/20853569/pexels-photo-20853569.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hellcat"></div>
+                <div class="card-body">
+                    <span class="tag">MUSCLE</span>
+                    <div class="price">$82,000</div>
+                    <div class="car-name">Dodge Challenger Hellcat</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="chatBox" class="chat-win">
+        <div class="chat-head">
+            <span id="chatTitle">CONEXIÓN VENDEDOR</span>
+            <button onclick="closeChat()" style="background:none; border:none; cursor:pointer; color: black; font-weight: bold;">✕</button>
+        </div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="chat-foot">
+            <input type="text" id="chatInput" placeholder="Enviar mensaje..." onkeypress="if(event.key=='Enter') sendMsg()" style="width:100%; border-radius:20px; padding:10px; background:rgba(0,0,0,0.5); border:1px solid var(--neon-blue); color:white; outline:none;">
+        </div>
+    </div>
+
+    <script>
+        // --- FUNCIÓN PARA AGREGAR VEHÍCULO DINÁMICAMENTE ---
+        document.getElementById('publishForm').onsubmit = function(e) {
+            e.preventDefault();
+
+            const seller = document.getElementById('v_seller').value;
+            const title = document.getElementById('v_title').value;
+            const price = document.getElementById('v_price').value;
+            const imageInput = document.getElementById('v_image');
+            const grid = document.getElementById('vehiclesGrid');
+
+            if (imageInput.files && imageInput.files[0]) {
+                const reader = new FileReader();
+
+                reader.onload = function(event) {
+                    const imageUrl = event.target.result; // Imagen procesada como DataURL
+
+                    // Crear el elemento de la tarjeta
+                    const newCard = document.createElement('div');
+                    newCard.className = 'card';
+                    newCard.onclick = function() { openChat(title); };
+
+                    newCard.innerHTML = `
+                        <div class="card-img">
+                            <img src="${imageUrl}" alt="${title}">
+                        </div>
+                        <div class="card-body">
+                            <span class="tag">USUARIO: ${seller.toUpperCase()}</span>
+                            <div class="price">$${parseInt(price).toLocaleString()}</div>
+                            <div class="car-name">${title}</div>
+                        </div>
+                    `;
+
+                    // Insertar al inicio de la cuadrícula
+                    grid.prepend(newCard);
+
+                    // Limpiar formulario y cerrar proceso
+                    document.getElementById('publishForm').reset();
+                    alert("¡Vehículo cargado con éxito a la red SafeDrive!");
+                };
+
+                reader.readAsDataURL(imageInput.files[0]);
+            }
+        };
+
+        // --- FUNCIONES DE CHAT ---
+        function openChat(name) {
+            document.getElementById('chatBox').style.display = 'flex';
+            document.getElementById('chatTitle').innerText = name;
+            document.getElementById('chatMsgs').innerHTML = `<div class="m-bot">Hola, soy el vendedor del ${name}. ¿Interesado?</div>`;
+        }
+        function closeChat() { document.getElementById('chatBox').style.display = 'none'; }
+        function sendMsg() {
+            let input = document.getElementById('chatInput');
+            let msgs = document.getElementById('chatMsgs');
+            if(input.value.trim()){
+                msgs.innerHTML += `<div class="m-user">${input.value}</div>`;
+                input.value = "";
+                msgs.scrollTop = msgs.scrollHeight;
+                setTimeout(() => {
+                    msgs.innerHTML += `<div class="m-bot">Vendedor: Recibido. Verificando perfil...</div>`;
+                    msgs.scrollTop = msgs.scrollHeight;
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SafeDrive | Alquiler de Vehículos</title>
+    <style>
+        :root { 
+            --primary: #ffcc00; 
+            --bg: #f0f2f5; 
+            --card: #ffffff; 
+            --text: #1c1e21;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+        
+        /* Navbar de pestañas superior */
+        .navbar { background: white; height: 60px; display: flex; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .nav-item { padding: 0 25px; height: 100%; display: flex; align-items: center; text-decoration: none; color: #65676b; font-weight: bold; border-bottom: 3px solid transparent; }
+        .nav-item.active { border-bottom: 3px solid var(--primary); color: black; }
+
+        .container { max-width: 600px; margin: 40px auto; padding: 20px; }
+        .rental-box { background: var(--card); padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #ddd; }
+        
+        h2 { color: #000; margin-top: 0; border-bottom: 2px solid var(--primary); display: inline-block; padding-bottom: 5px; }
+        label { display: block; margin-top: 15px; font-weight: 600; color: #444; font-size: 0.9em; }
+        input, select, textarea { width: 100%; padding: 12px; margin-top: 8px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        
+        .btn-post { width: 100%; background: var(--primary); color: black; border: none; padding: 15px; margin-top: 25px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1em; }
+        .btn-post:hover { background: #e6b800; }
+        
+        .alert-rent { background: #e7f3ff; border-left: 5px solid #1877f2; padding: 15px; border-radius: 4px; font-size: 0.85em; margin-bottom: 20px; color: #0e4a8e; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/home" class="nav-item">🏠 Inicio</a>
+        <a href="/gui/vehicles" class="nav-item">🚗 Vehículos</a>
+        <a href="/gui/rentals" class="nav-item active">🔑 Alquileres</a>
+        <a href="/gui/security" class="nav-item">🛡️ Seguridad</a>
+    </nav>
+
+    <div class="container">
+        <div class="rental-box">
+            <h2>Publicar Vehículo en Alquiler</h2>
+            <p style="color: #666; font-size: 0.9em;">Asegura tu renta validando la identidad del arrendador y del vehículo.</p>
+
+            <div class="alert-rent">
+                ℹ️ <b>Nota de Seguridad:</b> Todos los alquileres en SafeDrive requieren que el vehículo tenga el VIN verificado y que el dueño haya completado el KYC.
+            </div>
+
+            <form action="/api/publish" method="post">
+                <input type="hidden" name="category" value="rental">
+
+                <label>Nombre del Propietario / Agencia:</label>
+                <input type="text" name="seller" placeholder="Ej: Rent-a-Car Premium" required>
+
+                <label>Documento de Identidad (KYC):</label>
+                <input type="text" name="id_card" placeholder="DNI o RNC de la empresa" required>
+
+                <label>Vehículo para alquilar:</label>
+                <input type="text" name="title" placeholder="Ej: Kia K5 2021 Full Extras" required>
+
+                <label>Condiciones y Tiempo (Especificaciones):</label>
+                <textarea name="specs" rows="3" placeholder="Ej: Precio por día. Depósito de $200 USD requerido. Seguro incluido." required></textarea>
+
+                <label>Precio por Día (USD):</label>
+                <input type="number" name="price" placeholder="0.00" required>
+
+                <button type="submit" class="btn-post">PUBLICAR ALQUILER SEGURO</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
